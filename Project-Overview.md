@@ -1,4 +1,3 @@
-# Project Overview
 Modix has grown a bit since the initial implementation. It now consists of multiple components, each with their own dependencies.
 
 # `~/Modix` - Bot & Webserver 
