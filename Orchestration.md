@@ -3,7 +3,7 @@ Modix uses Kubernetes to orchestrate its various components and services. You ca
 # What's a Kubernetes?
 Kubernetes is used to compose & orchestrate containers - typically created with Docker. Modix itself is one container, part of the greater cluster along with a database service, CSDiscord, etc.
 
-# What does the Modix pipeline work?
+# How does the Modix pipeline work?
 We utilize [Azure Pipelines](https://azure.microsoft.com/en-us/services/devops/pipelines/) for Modix's deployment. It builds the Modix container, uploads it to the Docker hub, and triggers a deployment on our Kubernetes cluster to update any relevant containers. This allows us to have a very simple deployment workflow, where all it takes is a commit on Master to push changes into production right away - for better, [or](https://github.com/discord-csharp/MODiX/commit/b3dd4f2fa1e0e73fe7097b4947904cdce41ba728) [for](https://github.com/discord-csharp/MODiX/commit/dd6fb7c2a4ae1956a23f032825aa0262e586582e) [worse](https://github.com/discord-csharp/MODiX/commit/6489654dd0f02fdd474b6c10ac5da5a54dc0515b).
 
 # What's a container?
