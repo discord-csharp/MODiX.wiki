@@ -2,6 +2,7 @@ Below is a guide on how to start developing Modix. Depending on the nature of th
 
 # Prerequisites
 To work on Modix, you need a few things:
+- A Discord bot set up - [go here to create one](https://discordapp.com/developers/applications/), add a bot to it, and copy the **token** from the page. You can then add the bot to your server by going to ` https://discordapp.com/oauth2/authorize?scope=bot&permissions=0&client_id=[ID HERE]`, replacing `[ID HERE]` with the **Client ID** of your bot (not the token).
 - [The .NET Core SDK for your chosen platform](https://www.microsoft.com/net/download)
 - [Docker](https://www.docker.com/get-docker) (if you need to make sure you don't break CI). If you're on Windows, make sure you switch to Linux containers.
 
@@ -11,7 +12,7 @@ If you're working on a feature that involves Modix's core services, and only nee
 # Environment Variables
 - **Required**
   - `MODIX_DB_CONNECTION` - this is the connection string to your PostgreSQL instance. When developing locally, it'll probably be easiest to run Postgres in a container, or install it onto your development OS - whatever works.
-  - `DiscordToken` - this is the bot token Modix should use to connect to the Discord API. If you don't have one, [create an application here](https://discordapp.com/developers/applications/), make sure you add a bot to it, and copy the token from the page.
+  - `DiscordToken` - this is the bot token Modix should use to connect to the Discord API. See above.
 
 - **Optional**
   - `DiscordClientId` - also taken from the Discord API page for your bot, this is needed for the web frontend's OAuth stuff to work properly. Can be ignored if you aren't working on/with the web frontend.
