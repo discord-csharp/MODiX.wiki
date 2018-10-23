@@ -1,5 +1,10 @@
 Below is a guide on how to start developing Modix. Depending on the nature of the features you want to add/work on, there's a few different workflows you might want to use, each of which have different requirements.
 
+# Prerequisites
+To work on Modix, you need a few things:
+- [The .NET Core SDK for your chosen platform](https://www.microsoft.com/net/download)
+- [Docker](https://www.docker.com/get-docker) (if you need to make sure you don't break CI). If you're on Windows, make sure you switch to Linux containers.
+
 # The Core Bot
 If you're working on a feature that involves Modix's core services, and only needs to work with the Discord bot frontend, then you can do all your development with your C# IDE of choice by opening `Modix.sln`. First, make sure you have some environment variables set, either through your Project properties -> Debug tab, or however you prefer.
 
