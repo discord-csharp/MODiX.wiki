@@ -22,3 +22,4 @@ If you're working on a feature that involves Modix's core services, and only nee
   - `log_webhook_token` - Same as above, but the token of the webhook.
     - `https://discordapp.com/api/webhooks/000000000000000000/[this part]`
 
+After setting all this up, you can move on to learning about [how modix starts](Modix-Startup)!
