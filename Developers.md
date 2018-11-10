@@ -18,9 +18,13 @@ If you're working on a feature that involves Modix's core services, and only nee
 - **Optional**
   - `DiscordClientId` - also taken from the Discord API page for your bot, this is needed for the web frontend's OAuth stuff to work properly. Can be ignored if you aren't working on/with the web frontend.
   - `DiscordClientSecret` - same as above.
+  - `DiscordMessageCacheSize` - An integer value defining the internal Discord.Net message cache size - used for logging deleted messages. Should be around 10 or more, but you don't need it unless you're testing message deletion.
   - `log_webhook_id` - The ID of the Discord webhook to log to. Only necessary if you want log messages to appear in a channel on the server. 
     - `https://discordapp.com/api/webhooks/[this part]/asda2ed2klkm5lkn42n34jk`
   - `log_webhook_token` - Same as above, but the token of the webhook.
     - `https://discordapp.com/api/webhooks/000000000000000000/[this part]`
+  - `SentryToken` - The token to a Sentry server, for external logging
+  - `ReplToken` - The token for the REPL service, if you want to use it
+  - `StackoverflowToken` - A token for the StackOverflow API, if you need to use the StackOverflow module
 
 After setting all this up, you can move on to learning about [how modix starts](Modix-Startup)!
