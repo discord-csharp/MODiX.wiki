@@ -1,16 +1,16 @@
 Modix has grown a bit since the initial implementation. It now consists of multiple components, each with their own dependencies.
 
-# `~/Modix` - Bot & Webserver 
-This is Modix proper - the startup project. Written in C# and targeting .NET Core, it has cross-project dependencies on `~/Modix.Data`, `~/Modix.WebServer`, and `~/Modix.Services` (as defined by `Modix.sln`).
+# `~/Modix` - Core application, HTTP API
+This is Modix proper - the startup project. Written in C# and targeting .NET Core, it has cross-project dependencies on `~/Modix.Bot`, `~/Modix.Data`, and `~/Modix.Services` (as defined by `Modix.sln`), and contains the core logic for the HTTP API, which is driven by ASP.NET Core. This includes all the controllers, HTTP-specific authentication logic, web frontend models, and the ASP.NET Core startup class.
+
+## `~/Modix.Bot` - Discord Bot
+This project contains the Discord.Net-specific and core Modix bot stuff, such as command modules and type readers. It's contained within a `BackgroundService` to be hosted within the core application.
 
 ## `~/Modix.Services` - Service Layer
-This project contains the majority of our business logic types, and is used by `~/Modix` (the Discord frontend) and `~/Modix.WebServer`. If a command is run from either of these frontends, it will probably be through a service within this project.
+This project contains the majority of our business logic types, and is used by `~/Modix.Bot` (the Discord frontend) and `~/Modix` (core / HTTP). If a command is run from either of these frontends, it will probably be through a service within this project.
 
 ## `~/Modix.Data` - Data Layer
 This is our data layer, and contains the majority of the POCO models and database logic, as well as migrations. This includes the database context, driven by Entity Framework Core and using PostgreSQL.
-
-## `~/Modix.WebServer` - HTTP API
-This project contains the core logic for the HTTP API, which is driven by ASP.NET Core. This includes all the controllers, HTTP-specific authentication logic, web frontend models, and the ASP.NET Core startup class - `ModixWebServer.cs`.
 
 # `~/Modix.Frontend` - Web Frontend
 This is the web frontend for Modix, written in Typescript using Vue.JS and associated tooling (`vue-cli`, `webpack`, `npm`, etc). You don't need to build, or even look at this folder if you are building a backend feature, or one that only works with the Discord frontend - it isn't even part of `Modix.sln`.
