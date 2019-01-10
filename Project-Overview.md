@@ -3,7 +3,7 @@ Modix has grown a bit since the initial implementation. It now consists of multi
 # `~/Modix` - Core application, HTTP API
 This is Modix proper - the startup project. Written in C# and targeting .NET Core, it has cross-project dependencies on `~/Modix.Bot`, `~/Modix.Data`, and `~/Modix.Services` (as defined by `Modix.sln`), and contains the core logic for the HTTP API, which is driven by ASP.NET Core. This includes all the controllers, HTTP-specific authentication logic, web frontend models, and the ASP.NET Core startup class.
 
-# `~/Modix/ClientApp` - Web Frontend
+## `~/Modix/ClientApp` - Web Frontend
 This is the web frontend for Modix, written in Typescript using Vue.JS and associated tooling (`vue-cli`, `webpack`, `npm`, etc).
 
 ## `~/Modix.Bot` - Discord Bot
