@@ -6,7 +6,7 @@ To work on Modix, you need a few things:
 - Under `https://discordapp.com/developers/applications/{CLIENT ID HERE}/oauth` make sure to add redirect to your domain such as `http://localhost:5000/signin-discord` and make sure it is appended with `/signin-discord`
 - [The latest .NET Core SDK for your chosen platform](https://www.microsoft.com/net/download) (currently 2.1.402)
 - [PostgreSQL database server](https://www.postgresql.org/download/). A docker container also works.
-- Optional: [Docker](https://www.docker.com/get-docker) (if you need to make sure you don't break CI). If you're on Windows, make sure you switch to Linux containers.
+- **Optional**: [Docker](https://www.docker.com/get-docker). You **do not** need Docker if you're just developing locally - it's mostly just to test if your changes are significant enough that they might break CI, or if you prefer to keep your dev environment clean. If you're on Windows, make sure you switch to Linux containers.
 
 # The Core Bot
 If you're working on a feature that involves Modix's core services, and only needs to work with the Discord bot frontend, then you can do all your development with your C# IDE of choice by opening `Modix.sln`. First, make sure you have some environment variables set, either through your Project properties -> Debug tab, or however you prefer.
