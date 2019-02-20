@@ -9,27 +9,36 @@ We utilize [Azure Pipelines](https://azure.microsoft.com/en-us/services/devops/p
 # What's a container?
 Great question, but, [outside the scope of this documentation](https://www.docker.com/resources/what-container) - regardless, here's a quick rundown of Modix's `Dockerfile`: 
 
->Basing off the .NET Core 2.1 SDK image, build & publish Modix.sln for the Linux 64-bit target
+>Basing off the .NET Core 2.1 SDK image (Debian Stretch), copy the repo files into the container & run all our tests
 ```
-FROM microsoft/dotnet:2.1-sdk as dotnet-build
+FROM microsoft/dotnet:2.1-sdk-stretch as dotnet-test
 WORKDIR /src
 COPY . .
-RUN dotnet publish Modix.sln -r linux-x64 -f netcoreapp2.1 -o /app
+RUN dotnet test Modix.Data.Test
 ```
 
->Now, basing off the NodeJS 9.0 image, restore packages for & build the frontend
+>Basing off the .NET Core 2.1 SDK image (Debian Stretch), copy the repo files into the container
 ```
-FROM node:9 as node-build
+FROM microsoft/dotnet:2.1-sdk-stretch as dotnet-build
 WORKDIR /src
-COPY Modix.Frontend .
-RUN npm install && npm run build
+COPY . .
 ```
 
->Finally, from the ASP.NET Core runtime image, copy the built application and the built frontend from the previous temporary containers into the appropriate locations in the final container
+>In the same container, install Node 10 to compile the frontend
+```
+RUN apt-get update && apt install curl -y
+RUN curl -sL https://deb.nodesource.com/setup_10.x | bash -
+RUN apt-get install nodejs -y
+```
+
+>Publish Modix for `linux-x64` - this also builds the frontend (defined as an msbuild task in the csproj)
+```
+RUN dotnet publish Modix.sln -c Release -r linux-x64 -o /app
+```
+>Finally, from the ASP.NET Core runtime image, copy the built application and the built frontend from the previous container into the appropriate locations in the final container
 ```
 FROM microsoft/dotnet:2.1-aspnetcore-runtime
 WORKDIR /app
 COPY --from=dotnet-build /app .
-COPY --from=node-build /src/dist ./wwwroot
 ENTRYPOINT ["dotnet", "Modix.dll"]
 ```
