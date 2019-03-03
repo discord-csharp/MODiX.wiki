@@ -13,16 +13,16 @@ If you're working on a feature that involves Modix's core services, and only nee
 
 # Environment Variables
 - **Required**
-  - `MODIX_DB_CONNECTION` - this is the connection string to your PostgreSQL instance. When developing locally, it'll probably be easiest to run Postgres in a container, or install it onto your development OS - whatever works. A simple connection string looks like: `Server=127.0.0.1;Port=5432;Database=myDataBase;User Id=myUsername;Password=myPassword;`
+  - `DbConnection` - this is the connection string to your PostgreSQL instance. When developing locally, it'll probably be easiest to run Postgres in a container, or install it onto your development OS - whatever works. A simple connection string looks like: `Server=127.0.0.1;Port=5432;Database=myDataBase;User Id=myUsername;Password=myPassword;`
   - `DiscordToken` - this is the bot token Modix should use to connect to the Discord API. See above.
 
 - **Optional**
   - `DiscordClientId` - also taken from the Discord API page for your bot, this is needed for the web frontend's OAuth stuff to work properly. Can be ignored if you aren't working on/with the web frontend.
   - `DiscordClientSecret` - same as above.
-  - `DiscordMessageCacheSize` - An integer value defining the internal Discord.Net message cache size - used for logging deleted messages. Should be around 10 or more, but you don't need it unless you're testing message deletion.
-  - `log_webhook_id` - The ID of the Discord webhook to log to. Only necessary if you want log messages to appear in a channel on the server. 
+  - `MessageCacheSize` - An integer value defining the internal Discord.Net message cache size - used for logging deleted messages. Should be around 10 or more, but you don't need it unless you're testing message deletion.
+  - `LogWebhookId` - The ID of the Discord webhook to log to. Only necessary if you want log messages to appear in a channel on the server. 
     - `https://discordapp.com/api/webhooks/[this part]/asda2ed2klkm5lkn42n34jk`
-  - `log_webhook_token` - Same as above, but the token of the webhook.
+  - `LogWebhookToken` - Same as above, but the token of the webhook.
     - `https://discordapp.com/api/webhooks/000000000000000000/[this part]`
   - `SentryToken` - The token to a Sentry server, for external logging
   - `ReplToken` - The token for the REPL service, if you want to use it
