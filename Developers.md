@@ -13,19 +13,17 @@ If you're working on a feature that involves Modix's core services, and only nee
 
 # Environment Variables
 - **Required**
-  - `DbConnection` - this is the connection string to your PostgreSQL instance. When developing locally, it'll probably be easiest to run Postgres in a container, or install it onto your development OS - whatever works. A simple connection string looks like: `Server=127.0.0.1;Port=5432;Database=myDataBase;User Id=myUsername;Password=myPassword;`
-  - `DiscordToken` - this is the bot token Modix should use to connect to the Discord API. See above.
+  - `MODIX_DbConnection` - this is the connection string to your PostgreSQL instance. When developing locally, it'll probably be easiest to run Postgres in a container, or install it onto your development OS - whatever works. A simple connection string looks like: `Server=127.0.0.1;Port=5432;Database=myDataBase;User Id=myUsername;Password=myPassword;`
+  - `MODIX_DiscordToken` - this is the bot token Modix should use to connect to the Discord API. See above.
 
 - **Optional**
-  - `DiscordClientId` - also taken from the Discord API page for your bot, this is needed for the web frontend's OAuth stuff to work properly. Can be ignored if you aren't working on/with the web frontend.
-  - `DiscordClientSecret` - same as above.
-  - `MessageCacheSize` - An integer value defining the internal Discord.Net message cache size - used for logging deleted messages. Should be around 10 or more, but you don't need it unless you're testing message deletion.
-  - `LogWebhookId` - The ID of the Discord webhook to log to. Only necessary if you want log messages to appear in a channel on the server. 
+  - `MODIX_DiscordClientId` - also taken from the Discord API page for your bot, this is needed for the web frontend's OAuth stuff to work properly. Can be ignored if you aren't working on/with the web frontend.
+  - `MODIX_DiscordClientSecret` - same as above.
+  - `MODIX_MessageCacheSize` - An integer value defining the internal Discord.Net message cache size - used for logging deleted messages. Should be around 10 or more, but you don't need it unless you're testing message deletion.
+  - `MODIX_LogWebhookId` - The ID of the Discord webhook to log to. Only necessary if you want log messages to appear in a channel on the server. 
     - `https://discordapp.com/api/webhooks/[this part]/asda2ed2klkm5lkn42n34jk`
-  - `LogWebhookToken` - Same as above, but the token of the webhook.
+  - `MODIX_LogWebhookToken` - Same as above, but the token of the webhook.
     - `https://discordapp.com/api/webhooks/000000000000000000/[this part]`
-  - `SentryToken` - The token to a Sentry server, for external logging
-  - `ReplToken` - The token for the REPL service, if you want to use it
-  - `StackoverflowToken` - A token for the StackOverflow API, if you need to use the StackOverflow module
+  - `MODIX_StackoverflowToken` - A token for the StackOverflow API, if you need to use the StackOverflow module
 
 After setting all this up, you can move on to learning about [how modix starts](Modix-Startup)!
