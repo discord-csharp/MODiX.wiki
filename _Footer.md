@@ -1,0 +1,1 @@
+Confused? Having trouble? Join our server at http://aka.ms/csharp-discord for help!
