@@ -9,21 +9,39 @@ To work on Modix, you need a few things:
 - **Optional**: [Docker](https://www.docker.com/get-docker). You **do not** need Docker if you're just developing locally - it's mostly just to test if your changes are significant enough that they might break CI, or if you prefer to keep your dev environment clean. If you're on Windows, make sure you switch to Linux containers.
 
 # The Core Bot
-If you're working on a feature that involves Modix's core services, and only needs to work with the Discord bot frontend, then you can do all your development with your C# IDE of choice by opening `Modix.sln`. First, make sure you have some environment variables set, either through your Project properties -> Debug tab, or however you prefer.
+If you're working on a feature that involves Modix's core services, and only needs to work with the Discord bot frontend, then you can do all your development with your C# IDE of choice by opening `Modix.sln`. 
 
-# Environment Variables
+# Configuration
 - **Required**
-  - `MODIX_DbConnection` - this is the connection string to your PostgreSQL instance. When developing locally, it'll probably be easiest to run Postgres in a container, or install it onto your development OS - whatever works. A simple connection string looks like: `Server=127.0.0.1;Port=5432;Database=myDataBase;User Id=myUsername;Password=myPassword;`
-  - `MODIX_DiscordToken` - this is the bot token Modix should use to connect to the Discord API. See above.
+  - `DbConnection` - this is the connection string to your PostgreSQL instance. When developing locally, it'll probably be easiest to run Postgres in a container, or install it onto your development OS - whatever works. A simple connection string looks like: `Server=127.0.0.1;Port=5432;Database=myDataBase;User Id=myUsername;Password=myPassword;`
+  - `DiscordToken` - this is the bot token Modix should use to connect to the Discord API. See above.
 
 - **Optional**
-  - `MODIX_DiscordClientId` - also taken from the Discord API page for your bot, this is needed for the web frontend's OAuth stuff to work properly. Can be ignored if you aren't working on/with the web frontend.
-  - `MODIX_DiscordClientSecret` - same as above.
-  - `MODIX_MessageCacheSize` - An integer value defining the internal Discord.Net message cache size - used for logging deleted messages. Should be around 10 or more, but you don't need it unless you're testing message deletion.
-  - `MODIX_LogWebhookId` - The ID of the Discord webhook to log to. Only necessary if you want log messages to appear in a channel on the server. 
+  - `DiscordClientId` - also taken from the Discord API page for your bot, this is needed for the web frontend's OAuth stuff to work properly. Can be ignored if you aren't working on/with the web frontend.
+  - `DiscordClientSecret` - same as above.
+  - `MessageCacheSize` - An integer value defining the internal Discord.Net message cache size - used for logging deleted messages. Should be around 10 or more, but you don't need it unless you're testing message deletion.
+  - `LogWebhookId` - The ID of the Discord webhook to log to. Only necessary if you want log messages to appear in a channel on the server. 
     - `https://discordapp.com/api/webhooks/[this part]/asda2ed2klkm5lkn42n34jk`
-  - `MODIX_LogWebhookToken` - Same as above, but the token of the webhook.
+  - `LogWebhookToken` - Same as above, but the token of the webhook.
     - `https://discordapp.com/api/webhooks/000000000000000000/[this part]`
-  - `MODIX_StackoverflowToken` - A token for the StackOverflow API, if you need to use the StackOverflow module
+  - `StackoverflowToken` - A token for the StackOverflow API, if you need to use the StackOverflow module
+
+### Setting configuration options
+You can specify configuration settings within **`developmentSettings.json`** when developing locally, or if copied into the Docker container, when developing with Docker. This file is not used in Production, however. You can copy/paste **`developmentSettings.default.json`** as a template - which looks like this:
+```
+{
+  "DbConnection": "",
+  "DiscordClientId": "",
+  "DiscordClientSecret": "",
+  "LogWebhookId": "",
+  "LogWebhookToken": "",
+  "DiscordToken": "",
+  "StackoverflowToken": "",
+  "MessageCacheSize": ""
+}
+```
+
+### Environment Variables
+If you prefer to use environment variables for configuration, they must all be prefixed with **`MODIX_`**. For example, **`MODIX_DbConnection`**, **`MODIX_DiscordToken`**, etc.
 
 After setting all this up, you can move on to learning about [how modix starts](Modix-Startup)!
