@@ -24,7 +24,9 @@ If you're working on a feature that involves Modix's core services, and only nee
     - `https://discordapp.com/api/webhooks/[this part]/asda2ed2klkm5lkn42n34jk`
   - `LogWebhookToken` - Same as above, but the token of the webhook.
     - `https://discordapp.com/api/webhooks/000000000000000000/[this part]`
-  - `StackoverflowToken` - A token for the StackOverflow API, if you need to use the StackOverflow module
+  - `StackoverflowToken` - A token for the StackOverflow API, if you need to use the StackOverflow module.
+  - `ReplUrl` - The URL of the endpoint that will be receiving REPL (`!eval`/`!exec`) requests.
+  - `IlUrl` - The URL of the endpoint that will be receiving IL (`!il`) requests.
 
 ### Setting configuration options
 You can specify configuration settings within **`developmentSettings.json`** when developing locally, or if copied into the Docker container, when developing with Docker. This file is not used in Production, however. You can copy/paste **`developmentSettings.default.json`** as a template - which looks like this:
@@ -37,7 +39,9 @@ You can specify configuration settings within **`developmentSettings.json`** whe
   "LogWebhookToken": "",
   "DiscordToken": "",
   "StackoverflowToken": "",
-  "MessageCacheSize": ""
+  "MessageCacheSize": "",
+  "ReplUrl": "",
+  "IlUrl":  ""
 }
 ```
 
