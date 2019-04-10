@@ -30,6 +30,7 @@ If you're working on a feature that involves Modix's core services, and only nee
 
 ### Setting configuration options
 You can specify configuration settings within **`developmentSettings.json`** when developing locally, or if copied into the Docker container, when developing with Docker. This file is not used in Production, however. You can copy/paste **`developmentSettings.default.json`** as a template - which looks like this:
+> **Note**: Be sure this is marked as "Copy If Newer" in your Solution Explorer / Properties!
 ```
 {
   "DbConnection": "",
